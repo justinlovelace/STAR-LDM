@@ -94,6 +94,7 @@ python -m scripts.generate \
 | `--sampling_timesteps` | 50 | Number of diffusion sampling steps |
 | `--sampler` | ddpm | Diffusion sampler (`ddpm` or `ddim`) |
 | `--cls_free_guidance` | 1.0 | Classifier-free guidance scale |
+| `--sigma2` | 0.05 | Noise level applied to the sampled sentence embedding before soft prompt generation |
 | `--max_new_tokens` | 64 | Maximum tokens to generate |
 | `--top_p` | 0.9 | Nucleus sampling threshold |
 | `--repetition_penalty` | 1.2 | Repetition penalty |

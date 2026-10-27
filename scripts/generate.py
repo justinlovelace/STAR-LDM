@@ -52,6 +52,8 @@ def parse_args():
     parser.add_argument('--sampler', type=str, default='ddpm', choices=['ddpm', 'ddim'])
     parser.add_argument('--cls_free_guidance', type=float, default=1.0,
                         help='Classifier-free guidance scale')
+    parser.add_argument('--sigma2', type=float, default=0.05,
+                        help='Noise level applied to the sampled sentence embedding before soft prompt generation')
 
     # Token generation
     parser.add_argument('--max_new_tokens', type=int, default=64)
@@ -78,6 +80,7 @@ def main():
         sampling_timesteps=args.sampling_timesteps,
         sampler=args.sampler,
         cls_free_guidance=args.cls_free_guidance,
+        sigma2=args.sigma2,
         cls_guidance=args.cls_guidance,
         cls_target=args.cls_target,
         generate_kwargs=dict(
